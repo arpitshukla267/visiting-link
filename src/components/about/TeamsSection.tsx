@@ -88,7 +88,7 @@ const defaultMembers: TeamMember[] = [
   {
     name: "Jitesh Singh",
     role: "Co-Founder & Head of Operations",
-    photoUrl: "/team/11.webp",
+    photoUrl: "/team/11.jpeg",
   },
   {
     name: "Ragini Verma",
