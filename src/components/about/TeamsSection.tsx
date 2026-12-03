@@ -69,6 +69,8 @@ export type TeamMember = {
   photoUrl?: string;
   /** Zoom on the photo (1 = no zoom). Only set where needed. */
   imageScale?: number;
+  /** CSS position, e.g. "top", "center", "bottom", "50% 30%". Default: "top" */
+  position?: string;
   socials?: { linkedin?: string; twitter?: string };
 };
 
@@ -89,6 +91,8 @@ const defaultMembers: TeamMember[] = [
     name: "Jitesh Singh",
     role: "Co-Founder & Head of Operations",
     photoUrl: "/team/11.jpeg",
+    imageScale: 1,
+    position:"center",
   },
   {
     name: "Ragini Verma",
@@ -160,15 +164,14 @@ function TeamMemberCard({
               alt={member.name}
               draggable={false}
               decoding="async"
-              className="h-full w-full object-cover object-top"
-              style={
-                member.imageScale
-                  ? {
-                      transform: `scale(${member.imageScale})`,
-                      transformOrigin: "top",
-                    }
-                  : undefined
-              }
+              className="h-full w-full object-cover"
+              style={{
+                objectPosition: member.position ?? "top",
+                transformOrigin: member.position ?? "top",
+                transform: member.imageScale
+                  ? `scale(${member.imageScale})`
+                  : undefined,
+              }}
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center text-sm text-[#9A9A96]">
@@ -188,7 +191,7 @@ function TeamMemberCard({
           </div>
 
           <div className="flex shrink-0 items-center gap-3.5 text-[#14171F]">
-            <a
+            {/* <a
               href={member.socials?.twitter ?? "#"}
               target="_blank"
               rel="noreferrer"
@@ -196,8 +199,8 @@ function TeamMemberCard({
               className="transition-opacity hover:opacity-60"
             >
               <XIcon className="h-[15px] w-[15px]" />
-            </a>
-            <a
+            </a> */}
+            {/* <a
               href={member.socials?.linkedin ?? "#"}
               target="_blank"
               rel="noreferrer"
@@ -205,7 +208,7 @@ function TeamMemberCard({
               className="transition-opacity hover:opacity-60"
             >
               <InIcon className="h-[15px] w-[15px]" />
-            </a>
+            </a> */}
           </div>
         </div>
       </article>

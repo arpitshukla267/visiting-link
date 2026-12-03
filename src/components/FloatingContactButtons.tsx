@@ -37,7 +37,7 @@ export default function FloatingContactButtons() {
   return (
     <div
       ref={wrapperRef}
-      className="fixed bottom-4 right-4 z-50 md:bottom-6 md:right-6"
+      className="fixed bottom-4 left-4 z-50 md:bottom-6 md:left-6"
     >
       {/* Extra red trigger — mobile only, hides once menu is open */}
       <button
