@@ -80,7 +80,7 @@ export default function FloatingContactButtons() {
           className="group relative flex h-12 w-12 items-center justify-center rounded-full
                      bg-gradient-to-br from-red-500 to-white ring-2 ring-white/20
                      transition-transform duration-300 ease-out
-                     md:h-14 md:w-14 md:hover:scale-110"
+                     md:h-12 md:w-12 md:hover:scale-110"
         >
           <Image
             src="/complaint_logo.png"
@@ -99,7 +99,7 @@ export default function FloatingContactButtons() {
           className="group relative flex h-12 w-12 items-center justify-center rounded-full
                      bg-gradient-to-br from-purple-500 to-purple-700 ring-2 ring-white/20
                      transition-transform duration-300 ease-out
-                     md:h-14 md:w-14 md:hover:scale-110"
+                     md:h-12 md:w-12 md:hover:scale-110"
         >
           <svg
             viewBox="0 0 24 24"
@@ -119,7 +119,7 @@ export default function FloatingContactButtons() {
           className="group relative flex h-12 w-12 items-center justify-center rounded-full
                      bg-gradient-to-br from-[#25D366] to-[#128C7E] ring-2 ring-white/20
                      transition-transform duration-300 ease-out
-                     md:h-14 md:w-14 md:hover:scale-110"
+                     md:h-12 md:w-12 md:hover:scale-110"
         >
           <svg
             viewBox="0 0 32 32"
