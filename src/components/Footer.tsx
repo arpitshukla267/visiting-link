@@ -22,7 +22,7 @@ const PAGE_LINKS = [
   { label: "Solutions", href: "/services" },
   { label: "Our Story", href: "/about" },
   { label: "Our Work", href: "/work" },
-  { label: "Our Team", href: "/team" },
+  { label: "Our Team", href: "/about#team" },
   { label: "Let's Talk", href: "/contact" },
 ];
 

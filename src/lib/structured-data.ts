@@ -74,7 +74,7 @@ export function siteNavigationJsonLd() {
     { name: "Solutions", url: `${SITE_URL}/services` },
     { name: "Our Story", url: `${SITE_URL}/about` },
     { name: "Our Work", url: `${SITE_URL}/work` },
-    { name: "Our Team", url: `${SITE_URL}/team` },
+    { name: "Our Team", url: `${SITE_URL}/about#team` },
     { name: "Let's Talk", url: `${SITE_URL}/contact` },
   ];
 

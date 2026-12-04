@@ -146,4 +146,40 @@ export const WORK_PROJECTS: WorkProject[] = [
     imageFit: "cover",
     url: "https://www.videhaoverseas.com/",
   },
+
+  {
+    id: "hero-5",
+    name: "Allservoz",
+    category: "Online Store & E-commerce Platform",
+    description:
+      "A custom online store and e-commerce storefront engineered for fast product discovery, seamless checkout, and full brand ownership.",
+    summary:
+      "Online store website with clean product catalog and streamlined shopping experience.",
+    outcome: "Launched custom-built online store platform",
+    year: "2026",
+    discipline: "web",
+    accent: "#111111",
+    image: "/work/allservoz.png",
+    imageBg: "#FFFFFF",
+    imageFit: "cover",
+    url: "",
+  },
+
+  {
+    id: "hero-6",
+    name: "Krishnayan",
+    category: "Online Store & E-commerce Platform",
+    description:
+      "A dedicated e-commerce storefront built for smooth browsing, rich product presentation, and direct customer ordering.",
+    summary:
+      "Online store website designed for effortless product discovery and ordering.",
+    outcome: "Delivered a responsive online store experience",
+    year: "2026",
+    discipline: "web",
+    accent: "#111111",
+    image: "/work/krishnayan.webp",
+    imageBg: "#FFFFFF",
+    imageFit: "cover",
+    url: "",
+  },
 ];
