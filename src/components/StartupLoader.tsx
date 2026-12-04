@@ -19,10 +19,13 @@ import {
   preloadRemainingHeroFrames,
   TOTAL_FRAMES,
 } from "@/lib/heroFrames";
+import { hasHeroMediaCache, preloadHeroMedia } from "@/lib/heroMedia";
 
 const LOTTIE_SOURCE = "/lottiefile/Horse%20Run.lottie";
 const LOTTIE_FAILSAFE_MS = 10000;
-const FADE_OUT_MS = 700;
+const FIRST_VISIT_MAX_MS = 4500;
+const RETURNING_VISIT_MAX_MS = 1200;
+const FADE_OUT_MS = 500;
 
 interface LoadingContextValue {
   framesReady: boolean;
@@ -61,15 +64,32 @@ export function StartupLoaderProvider({
     let cancelled = false;
 
     const run = async () => {
+      const isReturning = hasHeroMediaCache();
+      const maxWaitMs = isReturning ? RETURNING_VISIT_MAX_MS : FIRST_VISIT_MAX_MS;
+
       if (initialPathname.current === "/") {
-        await preloadAllHeroFrames(
-          (loaded, total) => {
-            if (!cancelled) {
-              setLoadProgress(Math.round((loaded / total) * 90));
-            }
-          },
-          { maxDurationMs: 4000 },
-        );
+        await Promise.all([
+          preloadHeroMedia({
+            maxDurationMs: maxWaitMs,
+            onProgress: (loaded, total) => {
+              if (!cancelled) {
+                setLoadProgress((p) =>
+                  Math.max(p, Math.round((loaded / total) * 50)),
+                );
+              }
+            },
+          }),
+          preloadAllHeroFrames(
+            (loaded, total) => {
+              if (!cancelled) {
+                setLoadProgress((p) =>
+                  Math.max(p, 45 + Math.round((loaded / total) * 45)),
+                );
+              }
+            },
+            { maxDurationMs: maxWaitMs },
+          ),
+        ]);
 
         if (!cancelled) {
           preloadRemainingHeroFrames();
@@ -81,7 +101,10 @@ export function StartupLoaderProvider({
 
       if (cancelled) return;
 
-      await (document.fonts?.ready ?? Promise.resolve());
+      await Promise.race([
+        document.fonts?.ready ?? Promise.resolve(),
+        new Promise<void>((resolve) => window.setTimeout(resolve, 400)),
+      ]);
       if (cancelled) return;
 
       setFramesReady(true);

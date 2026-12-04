@@ -6,6 +6,7 @@ import { getCalApi } from "@calcom/embed-react";
 
 // Video public/ folder mein rakho aur yahan path set karo
 const VIDEO_SRC = "/intro.mp4";
+const THUMB_SRC = "/intro_thumb.webp";
 // Splash fade hone ke kitni der baad popup aaye (ms)
 const POPUP_DELAY = 1200;
 // Ye dono CalButton.tsx wale hi hain
@@ -101,13 +102,12 @@ export default function IntroVideo() {
             className="block w-full cursor-pointer text-left"
           >
             <span className="relative block aspect-video overflow-hidden rounded-xl bg-zinc-800">
-              {/* #t=0.1 se video ka pehla frame thumbnail ban jata hai */}
-              <video
-                src={`${VIDEO_SRC}#t=0.1`}
-                preload="metadata"
-                muted
-                playsInline
-                aria-hidden="true"
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={THUMB_SRC}
+                alt="How we work video thumbnail"
+                loading="lazy"
+                decoding="async"
                 className="pointer-events-none h-full w-full object-cover"
               />
               <span className="absolute inset-0 flex items-center justify-center bg-black/25">
@@ -179,6 +179,8 @@ export default function IntroVideo() {
               <video
                 ref={videoRef}
                 src={VIDEO_SRC}
+                poster={THUMB_SRC}
+                preload="none"
                 controls
                 autoPlay
                 playsInline

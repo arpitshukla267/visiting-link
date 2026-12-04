@@ -154,6 +154,8 @@ const HeroCard: React.FC<{
         src={slide.card}
         alt={slide.alt}
         fill
+        unoptimized
+        priority={isActive}
         sizes="(min-width: 768px) 47vw, 78vw"
         quality={85}
         draggable={false}
