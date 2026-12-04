@@ -16,11 +16,13 @@ const CONTACT_PHONE_DISPLAY = "+91 92365 53585";
 const CONTACT_PHONE_E164 = "919236553585";
 const WHATSAPP_URL = `https://wa.me/${CONTACT_PHONE_E164}`;
 
-// Same 4 links as the navbar
+// Core navigation links aligned with header & Google Sitelinks
 const PAGE_LINKS = [
   { label: "Overview", href: "/" },
-  { label: "Solutions", href: "/solutions" },
+  { label: "Solutions", href: "/services" },
   { label: "Our Story", href: "/about" },
+  { label: "Our Work", href: "/work" },
+  { label: "Our Team", href: "/team" },
   { label: "Let's Talk", href: "/contact" },
 ];
 

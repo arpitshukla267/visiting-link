@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { Montserrat_Alternates, Poppins } from "next/font/google";
 import { AppShell } from "@/components/AppShell";
-import { organizationJsonLd, websiteJsonLd } from "@/lib/structured-data";
+import {
+  organizationJsonLd,
+  siteNavigationJsonLd,
+  websiteJsonLd,
+} from "@/lib/structured-data";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -101,6 +105,12 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(websiteJsonLd()),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(siteNavigationJsonLd()),
           }}
         />
       </head>

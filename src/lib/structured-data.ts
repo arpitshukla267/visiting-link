@@ -65,6 +65,60 @@ export function websiteJsonLd() {
 }
 
 /* ------------------------------------------------------------------ */
+/*  SiteNavigationElement (helps Google Sitelinks understand header)   */
+/* ------------------------------------------------------------------ */
+
+export function siteNavigationJsonLd() {
+  const navItems = [
+    { name: "Overview", url: `${SITE_URL}/` },
+    { name: "Solutions", url: `${SITE_URL}/services` },
+    { name: "Our Story", url: `${SITE_URL}/about` },
+    { name: "Our Work", url: `${SITE_URL}/work` },
+    { name: "Our Team", url: `${SITE_URL}/team` },
+    { name: "Let's Talk", url: `${SITE_URL}/contact` },
+  ];
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: navItems.map((item, index) => ({
+      "@type": "SiteNavigationElement",
+      position: index + 1,
+      name: item.name,
+      url: item.url,
+    })),
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/*  WebPage                                                            */
+/* ------------------------------------------------------------------ */
+
+export function webPageJsonLd({
+  name,
+  description,
+  path,
+}: {
+  name: string;
+  description: string;
+  path: string;
+}) {
+  const normalizedPath = path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name,
+    description,
+    url: `${SITE_URL}${normalizedPath}`,
+    isPartOf: {
+      "@type": "WebSite",
+      name: COMPANY_NAME,
+      url: SITE_URL,
+    },
+  };
+}
+
+/* ------------------------------------------------------------------ */
 /*  BreadcrumbList                                                     */
 /* ------------------------------------------------------------------ */
 

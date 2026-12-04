@@ -20,6 +20,8 @@ const NAV_ITEMS = [
   { label: "Overview", href: "/", key: "home" },
   { label: "Solutions", href: "/solutions", key: "services" },
   { label: "Our Story", href: "/about", key: "about" },
+  { label: "Our Work", href: "/work", key: "work" },
+  { label: "Our Team", href: "/team", key: "team" },
   { label: "Let's Talk", href: "/contact", key: "contact" },
 ];
 
@@ -204,7 +206,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage }) => {
           <nav
             id="desktop-nav-menu"
             aria-label="Main Navigation"
-            className="hidden items-center justify-self-center space-x-8 md:flex"
+            className="hidden items-center justify-self-center space-x-5 lg:space-x-7 md:flex"
           >
             {NAV_ITEMS.map((item) =>
               item.key === "services" ? (

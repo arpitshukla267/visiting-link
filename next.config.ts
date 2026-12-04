@@ -19,6 +19,15 @@ const nextConfig: NextConfig = {
   },
   reactStrictMode: true,
   outputFileTracingRoot: path.join(process.cwd()),
+  async redirects() {
+    return [
+      {
+        source: "/solutions",
+        destination: "/services",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

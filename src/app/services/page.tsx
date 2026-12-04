@@ -1,29 +1,20 @@
-import type { Metadata } from "next";
 import ServicesClient from "./ServicesClient";
-import { breadcrumbJsonLd, servicesJsonLd } from "@/lib/structured-data";
+import { createPageMetadata } from "@/lib/seo";
+import {
+  breadcrumbJsonLd,
+  servicesJsonLd,
+  webPageJsonLd,
+} from "@/lib/structured-data";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title:
-    "Services — Web Development, Custom Software, UI/UX Design & AI Solutions",
+    "Solutions & Services — Web Development, Custom Software, UI/UX Design & AI",
   description:
     "Explore VisitingLink's full service range: custom web development, CRM and business software, UI/UX and graphic design, web applications, business dashboards, and AI-powered automation.",
-  alternates: {
-    canonical: "https://visitinglink.com/services",
-  },
-  openGraph: {
-    title:
-      "Services — Web Development, Custom Software, UI/UX Design & AI Solutions | VisitingLink",
-    description:
-      "Custom web development, CRM and business software, UI/UX and graphic design, web applications, business dashboards, and AI-powered automation.",
-    url: "https://visitinglink.com/services",
-  },
-  twitter: {
-    title:
-      "Services — Web Development, Custom Software, UI/UX Design & AI Solutions | VisitingLink",
-    description:
-      "Custom web development, CRM and business software, UI/UX and graphic design, web applications, business dashboards, and AI-powered automation.",
-  },
-};
+  path: "/services",
+  image: "/logo.png",
+  imageAlt: "VisitingLink Solutions & Services",
+});
 
 export default function ServicesPage() {
   return (
@@ -34,8 +25,21 @@ export default function ServicesPage() {
           __html: JSON.stringify(
             breadcrumbJsonLd([
               { name: "Home", href: "/" },
-              { name: "Services", href: "/services" },
+              { name: "Solutions & Services", href: "/services" },
             ])
+          ),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            webPageJsonLd({
+              name: "Solutions & Services — VisitingLink",
+              description:
+                "Custom web development, CRM and business software, UI/UX and graphic design, web applications, and AI-powered automation.",
+              path: "/services",
+            })
           ),
         }}
       />

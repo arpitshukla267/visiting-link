@@ -193,7 +193,7 @@ export const SOLUTIONS: Record<SolutionKey, SolutionData> = {
     ],
     tiersNote:
       "SMS and WhatsApp API charges are not included. They are billed directly by the provider.",
-    video: { src:"/solutions/ecommerce_vid.mp4"},
+    video: { src: "/solutions/ecommerce_vid.mp4" },
   },
 
   /* ----------------------------- INFORMATIVE ----------------------------- */
@@ -204,7 +204,7 @@ export const SOLUTIONS: Record<SolutionKey, SolutionData> = {
     hero: {
       title: "Your business deserves a website, not high costs.",
       text: "A fast, professional website that explains what you do, shows your work and brings enquiries straight to your phone. Built once, owned by you.",
-      image: "/images/your_brand_website.webp",
+      image: "/solutions/informative_hero.png",
       imageAlt: "Your business website",
     },
     ownership: OWNERSHIP,
@@ -297,7 +297,7 @@ export const SOLUTIONS: Record<SolutionKey, SolutionData> = {
         ],
       },
     ],
-    video: VIDEO,
+    video: { src: "/solutions/informative_vid.mp4" },
   },
 
   /* -------------------------------- CRM --------------------------------- */
@@ -403,7 +403,7 @@ export const SOLUTIONS: Record<SolutionKey, SolutionData> = {
     ],
     tiersNote:
       "SMS and WhatsApp API charges are not included. They are billed directly by the provider.",
-    video: {src:"/solutions/crm_vid.mp4"},
+    video: { src: "/solutions/crm_vid.mp4" },
   },
 };
 

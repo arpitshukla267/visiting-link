@@ -191,18 +191,19 @@ export default function IntroVideo() {
               {hasEnded && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-xl bg-white p-4 text-center text-zinc-900 sm:gap-4">
                   <h2 className="text-xl font-semibold sm:text-4xl">
-                    Let&apos;s build something great
+                    Your Business. Our Branding Expertise.
                   </h2>
-                  <p className="max-w-md text-xs text-zinc-600 sm:text-base">
-                    Tell us about your idea in a 30-minute call, and we&apos;ll
-                    talk through the next steps.
+                  <p className="max-w-md md:max-w-xl text-xs text-zinc-600 sm:text-base">
+                    Starting a new idea or growing your business? Book your free
+                    30-minute branding consultation and let's bring your vision
+                    to life.
                   </p>
                   <button
                     type="button"
                     onClick={scheduleMeet}
                     className="cursor-pointer rounded-full bg-black px-5 py-2 text-sm font-medium text-white transition hover:scale-105 sm:mt-2 sm:px-7 sm:py-3 sm:text-base"
                   >
-                    Let&apos;s schedule a meet
+                    Book a free Expert Call
                   </button>
                   <button
                     type="button"
