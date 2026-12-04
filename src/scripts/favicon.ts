@@ -3,14 +3,14 @@ import pngToIco from "png-to-ico";
 import { writeFile } from "node:fs/promises";
 
 const SOURCE = "public/icon-512.png"; // favicon isi image se banega
-const SCALE = 0.6; // chhota number = zyada zoom out
+const SCALE = 0.5; // chhota number = zyada zoom out
 
 const clear = { r: 0, g: 0, b: 0, alpha: 0 };
 
 async function makeIcon(
   logoSource: Buffer,
   size: number,
-  background: sharp.Color = clear,
+  background: string | typeof clear = clear,
 ): Promise<Buffer> {
   const inner = Math.round(size * SCALE);
   const logo = await sharp(logoSource)
