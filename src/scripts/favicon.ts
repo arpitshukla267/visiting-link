@@ -3,7 +3,7 @@ import pngToIco from "png-to-ico";
 import { writeFile } from "node:fs/promises";
 
 const SOURCE = "public/icon-512.png"; // favicon isi image se banega
-const SCALE = 0.5; // chhota number = zyada zoom out
+const SCALE = 0.65; // chhota number = zyada zoom out
 
 const clear = { r: 0, g: 0, b: 0, alpha: 0 };
 
