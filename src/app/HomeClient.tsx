@@ -22,6 +22,7 @@ import WhyChooseUs from "@/components/sections/WhyChooseUs";
 import Cta from "@/components/hero/Cta";
 import { TeamSection } from "@/components/about/TeamsSection";
 import CalButton from "@/components/CalButton";
+import IntroVideo from "@/components/IntroVideo";
 
 const HowWeWorkSection = dynamic(
   () => import("@/components/HowWeWorkSection"),
@@ -47,10 +48,9 @@ export default function HomeClient() {
 
   return (
     <HeroFrameProvider>
+      <IntroVideo />
       <FloatingContactButtons />
-      <div className="-pr-4">
-        <CalButton />
-      </div>
+      <CalButton />
       <Hero />
       <Stats />
       <NoWebsite />

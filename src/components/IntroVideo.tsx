@@ -1,0 +1,168 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useStartupReady } from "@/components/StartupLoader";
+
+// Video public/ folder mein rakho aur yahan path set karo
+const VIDEO_SRC = "/intro.mp4";
+// Splash fade hone ke kitni der baad popup aaye (ms)
+const POPUP_DELAY = 1200;
+
+export default function IntroVideo() {
+  const [showTeaser, setShowTeaser] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const { isReady } = useStartupReady();
+
+  // Splash screen hatne ke baad popup dikhao
+  useEffect(() => {
+    if (!isReady) return;
+    const timer = setTimeout(() => setShowTeaser(true), POPUP_DELAY);
+    return () => clearTimeout(timer);
+  }, [isReady]);
+
+  // Popup/button ke bahar kahin bhi touch ya click ho to popup hata do
+  useEffect(() => {
+    if (!showTeaser) return;
+    const dismiss = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setShowTeaser(false);
+    };
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [showTeaser]);
+
+  // Video khula ho to Escape se band ho aur peeche page scroll na ho
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    const previous = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [isOpen]);
+
+  const openVideo = () => {
+    setShowTeaser(false);
+    setIsOpen(true);
+  };
+
+  return (
+    <>
+      <div
+        ref={rootRef}
+        className="fixed bottom-24 right-9 z-[60] flex flex-col items-end gap-3"
+      >
+        <div
+          className={`absolute bottom-full right-0 mb-3 origin-bottom-right transition-all duration-500 ease-out motion-reduce:transition-none ${
+            showTeaser
+              ? "visible translate-y-0 scale-100 opacity-100"
+              : "pointer-events-none invisible translate-y-4 scale-90 opacity-0"
+          } w-56 rounded-2xl border border-white/15 bg-black p-2 text-white shadow-2xl sm:w-64`}
+        >
+          <button
+            type="button"
+            onClick={() => setShowTeaser(false)}
+            aria-label="Popup band karo"
+            className="cursor-pointer absolute -left-2 -top-2 z-10 flex h-6 w-6 items-center justify-center rounded-full border border-white/20 bg-black text-sm text-white"
+          >
+            ×
+          </button>
+
+          <button
+            type="button"
+            onClick={openVideo}
+            className="block w-full cursor-pointer text-left"
+          >
+            <span className="relative block aspect-video overflow-hidden rounded-xl bg-zinc-800">
+              {/* #t=0.1 se video ka pehla frame thumbnail ban jata hai */}
+              <video
+                src={`${VIDEO_SRC}#t=0.1`}
+                preload="metadata"
+                muted
+                playsInline
+                aria-hidden="true"
+                className="pointer-events-none h-full w-full object-cover"
+              />
+              <span className="absolute inset-0 flex items-center justify-center bg-black/25">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-zinc-900">
+                  ▶
+                </span>
+              </span>
+            </span>
+            <span className="block px-1 pb-1 pt-2 text-sm font-medium">
+              How we work
+            </span>
+          </button>
+
+          {/* Button ki taraf point karne wala arrow */}
+          <span className="absolute -bottom-[7px] right-[22px] h-3 w-3 rotate-45 border-b border-r border-white/15 bg-black" />
+        </div>
+
+        <button
+          type="button"
+          onClick={openVideo}
+          aria-label="How we work video"
+          className={`flex cursor-pointer items-center rounded-full text-sm font-medium text-white shadow-lg transition-all duration-500 ease-out hover:scale-105 motion-reduce:transition-none ${
+            showTeaser
+              ? "h-14 min-w-14 border border-white/20 bg-black px-[11px]"
+              : "h-12 min-w-12 bg-white"
+          }`}
+        >
+          <span
+            className={`flex shrink-0 items-center justify-center rounded-full bg-white text-black transition-all duration-500 ease-out motion-reduce:transition-none ${
+              showTeaser ? "h-8 w-8 text-xs" : "h-12 w-12 text-lg"
+            }`}
+          >
+            ▶
+          </span>
+          <span
+            className={`overflow-hidden whitespace-nowrap transition-all duration-500 ease-out motion-reduce:transition-none ${
+              showTeaser
+                ? "max-w-40 pl-3 pr-2 opacity-100"
+                : "max-w-0 opacity-0"
+            }`}
+          >
+            How we work
+          </span>
+        </button>
+      </div>
+
+      {isOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="How we work video"
+          data-lenis-prevent
+          onClick={() => setIsOpen(false)}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 hover:cursor-pointer"
+        >
+          <div
+            className="relative w-full max-w-4xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              aria-label="Video band karo"
+              className="absolute -top-11 right-0 flex h-9 w-9 items-center justify-center rounded-full bg-white text-xl text-zinc-900 hover:cursor-pointer"
+            >
+              ×
+            </button>
+            <video
+              src={VIDEO_SRC}
+              controls
+              autoPlay
+              playsInline
+              className="max-h-[80vh] w-full rounded-xl bg-black hover:cursor-pointer"
+            />
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
