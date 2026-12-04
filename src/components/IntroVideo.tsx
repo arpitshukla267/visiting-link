@@ -2,16 +2,22 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useStartupReady } from "@/components/StartupLoader";
+import { getCalApi } from "@calcom/embed-react";
 
 // Video public/ folder mein rakho aur yahan path set karo
 const VIDEO_SRC = "/intro.mp4";
 // Splash fade hone ke kitni der baad popup aaye (ms)
 const POPUP_DELAY = 1200;
+// Ye dono CalButton.tsx wale hi hain
+const CAL_NAMESPACE = "30min";
+const CAL_LINK = "jitesh-singh-lnr2hv/30min";
 
 export default function IntroVideo() {
   const [showTeaser, setShowTeaser] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [hasEnded, setHasEnded] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const { isReady } = useStartupReady();
 
   // Splash screen hatne ke baad popup dikhao
@@ -48,7 +54,23 @@ export default function IntroVideo() {
 
   const openVideo = () => {
     setShowTeaser(false);
+    setHasEnded(false);
     setIsOpen(true);
+  };
+
+  const replayVideo = () => {
+    setHasEnded(false);
+    videoRef.current?.play();
+  };
+
+  // Video band karke Cal ka booking popup kholo
+  const scheduleMeet = async () => {
+    setIsOpen(false);
+    const cal = await getCalApi({ namespace: CAL_NAMESPACE });
+    cal("modal", {
+      calLink: CAL_LINK,
+      config: { layout: "month_view", useSlotsViewOnSmallScreen: "true" },
+    });
   };
 
   return (
@@ -153,13 +175,45 @@ export default function IntroVideo() {
             >
               ×
             </button>
-            <video
-              src={VIDEO_SRC}
-              controls
-              autoPlay
-              playsInline
-              className="max-h-[80vh] w-full rounded-xl bg-black hover:cursor-pointer"
-            />
+            <div className="relative">
+              <video
+                ref={videoRef}
+                src={VIDEO_SRC}
+                controls
+                autoPlay
+                playsInline
+                onPlay={() => setHasEnded(false)}
+                onEnded={() => setHasEnded(true)}
+                className="max-h-[80vh] w-full rounded-xl bg-black hover:cursor-pointer"
+              />
+
+              {/* Video khatam hone par booking screen */}
+              {hasEnded && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-xl bg-white p-4 text-center text-zinc-900 sm:gap-4">
+                  <h2 className="text-xl font-semibold sm:text-4xl">
+                    Let&apos;s build something great
+                  </h2>
+                  <p className="max-w-md text-xs text-zinc-600 sm:text-base">
+                    Tell us about your idea in a 30-minute call, and we&apos;ll
+                    talk through the next steps.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={scheduleMeet}
+                    className="cursor-pointer rounded-full bg-black px-5 py-2 text-sm font-medium text-white transition hover:scale-105 sm:mt-2 sm:px-7 sm:py-3 sm:text-base"
+                  >
+                    Let&apos;s schedule a meet
+                  </button>
+                  <button
+                    type="button"
+                    onClick={replayVideo}
+                    className="cursor-pointer text-xs text-zinc-500 underline hover:text-zinc-900 sm:text-sm"
+                  >
+                    Watch again
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}

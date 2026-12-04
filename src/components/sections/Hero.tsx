@@ -87,7 +87,7 @@ const HeroBackground: React.FC = () => (
   <div className="absolute inset-0" aria-hidden>
     {HERO_BG.type === "video" ? (
       <video
-        className="h-full w-full object-cover opacity-70"
+        className="h-full w-full object-cover opacity-60"
         src={HERO_BG.src}
         poster={HERO_BG.poster}
         autoPlay
