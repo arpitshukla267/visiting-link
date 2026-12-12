@@ -41,10 +41,14 @@ export interface SolutionData {
     id: string;
     title: string;
     forWho: string;
-    best: string;
+    best?: string;
     badge?: string;
+    pricePerUser?: number;
+    recommended?: boolean;
+    iconKey?: "basic" | "starter" | "professional" | "enterprise";
     highlights: string[];
   }[];
+  pricingMode?: "per-user";
   tiersNote?: string;
   /** optional: full-width video at the end of the page, no text on top */
   video?: { src: string; poster?: string };
@@ -359,45 +363,79 @@ export const SOLUTIONS: Record<SolutionKey, SolutionData> = {
         text: "Your team gets live training and starts using the CRM.",
       },
     ],
+    pricingMode: "per-user",
     tiers: [
       {
-        id: "essential",
-        title: "Essential",
-        forWho: "For small teams",
-        best: "Up to 5 users, simple pipeline",
+        id: "basic",
+        title: "Basic",
+        forWho: "For freelancers & individuals",
+        pricePerUser: 299,
+        iconKey: "basic",
         highlights: [
-          "Lead and customer records",
-          "One sales pipeline",
-          "Tasks and reminders",
-          "Basic reports",
-          "Hosted on your own server",
+          "Customer management",
+          "Lead management",
+          "Contact directory",
+          "Tasks & reminders",
+          "Follow-up management",
+          "Basic dashboard",
+          "Standard cloud included",
+          "Maintenance included",
         ],
       },
       {
-        id: "team",
-        title: "Team",
-        forWho: "For growing sales teams",
-        best: "Multiple users and pipelines",
-        badge: "Most popular",
+        id: "starter",
+        title: "Starter",
+        forWho: "For professionals & small businesses",
+        pricePerUser: 499,
+        iconKey: "starter",
         highlights: [
-          "Everything in Essential",
-          "Multiple pipelines",
-          "WhatsApp and email connected",
-          "Role-based access",
-          "Advanced dashboards",
+          "Everything in Basic",
+          "Sales pipeline",
+          "Deal management",
+          "Product & service catalogue",
+          "Customer activity history",
+          "Sales reports",
+          "Standard cloud included",
+          "Maintenance included",
+        ],
+      },
+      {
+        id: "professional",
+        title: "Professional",
+        forWho: "For business owners & growing teams",
+        pricePerUser: 799,
+        iconKey: "professional",
+        recommended: true,
+        badge: "Recommended",
+        highlights: [
+          "Everything in Starter",
+          "Quotation Maker",
+          "Business Proposal Maker",
+          "Branded PDF quotations",
+          "Invoice Maker",
+          "Sales workflow automation",
+          "Team roles & permissions",
+          "Advanced business analytics",
+          "Standard cloud included",
+          "Maintenance included",
         ],
       },
       {
         id: "enterprise",
         title: "Enterprise",
-        forWho: "For large or custom needs",
-        best: "Custom modules, integrations",
+        forWho: "For established businesses & larger teams",
+        pricePerUser: 1299,
+        iconKey: "enterprise",
         highlights: [
-          "Everything in Team",
-          "Custom modules and workflows",
-          "API and third-party integrations",
-          "Data migration",
-          "Dedicated account manager",
+          "Everything in Professional",
+          "Multi-department management",
+          "Advanced approval workflows",
+          "Advanced access controls",
+          "Audit logs",
+          "Management dashboards",
+          "Priority technical support",
+          "Standard cloud included",
+          "Maintenance included",
         ],
       },
     ],

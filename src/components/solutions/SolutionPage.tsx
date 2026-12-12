@@ -1,9 +1,19 @@
 "use client";
 
-import React, { memo, useEffect, useMemo, useRef } from "react";
+import React, { memo, useEffect, useMemo, useRef, useState } from "react";
 import { Manrope, Poppins } from "next/font/google";
 import Image from "next/image";
-import { ArrowRight, Check, MessageCircle } from "lucide-react";import {
+import {
+  ArrowRight,
+  Building2,
+  Check,
+  Diamond,
+  LayoutList,
+  MessageCircle,
+  Minus,
+  Plus,
+  Sparkle,
+} from "lucide-react";import {
   SOLUTIONS,
   type SolutionData,
   type SolutionKey,
@@ -315,6 +325,183 @@ const Costs = memo(function Costs({
   );
 });
 
+const TIER_ICONS = {
+  basic: Diamond,
+  starter: LayoutList,
+  professional: Sparkle,
+  enterprise: Building2,
+} as const;
+
+const formatInr = (amount: number) =>
+  amount.toLocaleString("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+
+const PerUserPlans = memo(function PerUserPlans({
+  tiers,
+  note,
+  name,
+  category,
+  onNavigateContact,
+}: {
+  tiers: SolutionData["tiers"];
+  note?: string;
+  name: string;
+  category: string;
+  onNavigateContact: Navigate;
+}) {
+  const [users, setUsers] = useState(1);
+
+  const handleUserInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const parsed = parseInt(e.target.value, 10);
+    if (Number.isNaN(parsed)) {
+      setUsers(1);
+      return;
+    }
+    setUsers(Math.min(999, Math.max(1, parsed)));
+  };
+
+  return (
+    <section id="plans" className="vl-defer py-8 md:py-12">
+      <Container>
+        <div className="rounded-2xl bg-[#F4F5FA] px-4 py-8 sm:px-6 md:px-10 md:py-12">
+          {/* User count stepper */}
+          <div className="flex flex-wrap items-center justify-center gap-3 text-center">
+            <label
+              htmlFor="crm-user-count"
+              className="text-sm font-semibold text-[#111111]"
+            >
+              Number of CRM users / employees
+            </label>
+
+            <div className="inline-flex items-center overflow-hidden rounded-lg border border-[#E5E3F3] bg-white">
+              <button
+                type="button"
+                aria-label="Decrease CRM users"
+                disabled={users <= 1}
+                onClick={() => setUsers((u) => Math.max(1, u - 1))}
+                className="flex h-9 w-9 cursor-pointer items-center justify-center bg-[#F3F1FC] text-[#5B4FE9] transition-colors hover:bg-[#E7E3FA] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <Minus className="h-3.5 w-3.5" />
+              </button>
+              <input
+                id="crm-user-count"
+                type="number"
+                min={1}
+                max={999}
+                value={users}
+                onChange={handleUserInput}
+                aria-label="Number of CRM users"
+                className="h-9 w-14 bg-white text-center text-sm font-medium text-[#111111] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+              />
+              <button
+                type="button"
+                aria-label="Increase CRM users"
+                onClick={() => setUsers((u) => Math.min(999, u + 1))}
+                className="flex h-9 w-9 cursor-pointer items-center justify-center bg-[#F3F1FC] text-[#5B4FE9] transition-colors hover:bg-[#E7E3FA]"
+              >
+                <Plus className="h-3.5 w-3.5" />
+              </button>
+            </div>
+
+            <span className="text-xs text-[#6B7280]">
+              Pay only for CRM users.
+            </span>
+          </div>
+
+          {/* 4-column pricing grid */}
+          <div className="mt-10 grid grid-cols-1 items-stretch gap-5 pt-4 sm:grid-cols-2 xl:grid-cols-4">
+            {tiers.map((tier) => {
+              const isRecommended = Boolean(tier.recommended);
+              const pricePerUser = tier.pricePerUser ?? 0;
+              const total = pricePerUser * users;
+              const Icon =
+                TIER_ICONS[tier.iconKey ?? "basic"] ?? Diamond;
+
+              return (
+                <div
+                  key={tier.id}
+                  className={`relative flex flex-col bg-white p-6 ${
+                    isRecommended
+                      ? "rounded-b-2xl rounded-t-none border-[1.5px] border-[#6254E8] shadow-[0_10px_30px_rgba(98,84,232,0.10)]"
+                      : "rounded-2xl border border-[#EAEAF2] shadow-[0_4px_20px_rgba(17,17,17,0.04)]"
+                  }`}
+                >
+                  {isRecommended && (
+                    <div className="absolute -top-7 -left-[1.5px] -right-[1.5px] flex h-7 items-center justify-center gap-1 rounded-t-xl border-[1.5px] border-b-0 border-[#6254E8] bg-[#E5E1FA] text-xs font-semibold text-[#5547D8]">
+                      <Sparkle className="h-3 w-3 fill-current" />
+                      <span>{tier.badge ?? "Recommended"}</span>
+                    </div>
+                  )}
+
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ECEAFD] text-[#5B4FE9]">
+                    <Icon className="h-4 w-4" />
+                  </div>
+
+                  <h3
+                    className={`${headingFont} mt-4 text-xl font-bold tracking-tight text-[#111111]`}
+                  >
+                    {tier.title}
+                  </h3>
+                  <p className="mt-1 text-xs text-[#6B7280]">{tier.forWho}</p>
+
+                  <div className="mt-5">
+                    <div className="flex items-baseline gap-1">
+                      <span
+                        className={`${headingFont} text-3xl font-bold tracking-tight text-[#111111]`}
+                      >
+                        ₹{formatInr(total)}
+                      </span>
+                      <span className="text-xs text-[#6B7280]">/ month</span>
+                    </div>
+                    <p className="mt-1.5 text-[11px] text-[#6B7280]">
+                      ₹{formatInr(pricePerUser)}/user/month · {users} user(s) ·
+                      + GST
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onNavigateContact(
+                        `${name} - ${tier.title} (${users} user${users > 1 ? "s" : ""})`,
+                        category,
+                      )
+                    }
+                    className={`mt-5 w-full cursor-pointer rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6254E8] focus-visible:ring-offset-2 ${
+                      isRecommended
+                        ? "bg-[#6254E8] text-white hover:bg-[#5143D6]"
+                        : "bg-[#E8EBF9] text-[#2F3554] hover:bg-[#DCE1F7]"
+                    }`}
+                  >
+                    Buy now
+                  </button>
+
+                  <hr className="my-5 border-[#EFEFF5]" />
+
+                  <ul className="flex-1 space-y-2.5 text-[13px] text-[#374151]">
+                    {tier.highlights.map((h) => (
+                      <li key={h} className="flex items-start gap-2.5">
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#6B7280]" />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+
+          {note && (
+            <p className="mt-8 text-center text-xs text-[#6B7280]">{note}</p>
+          )}
+        </div>
+      </Container>
+    </section>
+  );
+});
+
 const Plans = memo(function Plans({
   tiers,
   note,
@@ -537,13 +724,23 @@ export const SolutionPage: React.FC<SolutionPageProps> = ({
       <Included ownership={d.ownership} items={d.included} />
       <Steps title={d.stepsTitle} steps={d.steps} />
       {d.costs && <Costs d={d.costs} />}
-      <Plans
-        tiers={d.tiers}
-        note={d.tiersNote}
-        name={d.name}
-        category={d.category}
-        onNavigateContact={onNavigateContact}
-      />
+      {d.pricingMode === "per-user" ? (
+        <PerUserPlans
+          tiers={d.tiers}
+          note={d.tiersNote}
+          name={d.name}
+          category={d.category}
+          onNavigateContact={onNavigateContact}
+        />
+      ) : (
+        <Plans
+          tiers={d.tiers}
+          note={d.tiersNote}
+          name={d.name}
+          category={d.category}
+          onNavigateContact={onNavigateContact}
+        />
+      )}
       {d.video && <VideoBanner video={d.video} />}
       <FinalCTA
         name={d.name}
