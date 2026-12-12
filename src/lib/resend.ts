@@ -10,7 +10,7 @@ if (!process.env.RESEND_API_KEY) {
 export const resend = new Resend(process.env.RESEND_API_KEY ?? "");
 
 // Central place to control where all form submissions land
-export const NOTIFY_EMAIL = "info.visitinglink@gmail.com";
+export const NOTIFY_EMAIL = "sales@visitinglink.com";
 
 // Use Resend's default sender until you verify your own domain in Resend.
 // Once visitinglink.com is verified in Resend, switch this to something like

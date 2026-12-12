@@ -108,11 +108,11 @@ export const CtaSection: React.FC<CtaSectionProps> = ({ onNavigateContact }) => 
             className="pt-10 border-t border-[#2a2a2a] w-full flex flex-wrap items-center justify-center gap-8 text-xs text-[#888888]"
           >
             <a
-              href="mailto:info.visitinglink@gmail.com"
+              href="mailto:sales@visitinglink.com"
               className="flex items-center gap-2 transition-colors duration-200 hover:text-white"
             >
               <Mail className="w-3.5 h-3.5 text-[#666666]" />
-              <span className="font-mono">info.visitinglink@gmail.com</span>
+              <span className="font-mono">sales@visitinglink.com</span>
             </a>
             <div className="flex items-center gap-2">
               <Clock className="w-3.5 h-3.5 text-[#666666]" />

@@ -49,7 +49,7 @@ const MOBILE_FIT_SHIFT_START = HERO_CONNECT_START_FILE;
 const MOBILE_FIT_SHIFT_END = HERO_CONNECT_END_FILE;
 const MOBILE_FIT_SHIFT_TARGET: MobileFrameFit = "height50";
   
-const CONNECT_EMAIL = "info.visitinglink@gmail.com";
+const CONNECT_EMAIL = "sales@visitinglink.com";
 
 const TAGLINE_1 = {
   line: "Turn imagination into something people can experience.",

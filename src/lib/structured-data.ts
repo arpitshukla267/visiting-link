@@ -7,7 +7,7 @@
 
 const SITE_URL = "https://visitinglink.com";
 const COMPANY_NAME = "VisitingLink";
-const COMPANY_EMAIL = "info.visitinglink@gmail.com";
+const COMPANY_EMAIL = "sales@visitinglink.com";
 const COMPANY_PHONE = "+919236553585";
 const COMPANY_LOGO = `${SITE_URL}/logo.png`;
 

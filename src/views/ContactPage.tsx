@@ -82,7 +82,7 @@ interface ContactPageProps {
   initialCategory?: string;
 }
 
-const CONTACT_EMAIL = "info.visitinglink@gmail.com";
+const CONTACT_EMAIL = "sales@visitinglink.com";
 const CONTACT_PHONE_DISPLAY = "+91 92365 53585";
 const CONTACT_PHONE_E164 = "919236553585";
 const WHATSAPP_URL = `https://wa.me/${CONTACT_PHONE_E164}`;
@@ -277,7 +277,6 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   );
 
   const [step, setStep] = useState(0);
-  const [activeCatId, setActiveCatId] = useState(initial.cat.id);
   const [selected, setSelected] = useState<string[]>(initial.keys);
 
   const [budgetRange, setBudgetRange] = useState("");
@@ -302,13 +301,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   useEffect(() => {
     if (!initialService && !initialCategory) return;
     const next = resolveInitial(initialService, initialCategory);
-    setActiveCatId(next.cat.id);
     if (next.keys.length) {
       setSelected((prev) => Array.from(new Set([...prev, ...next.keys])));
     }
   }, [initialService, initialCategory]);
 
-  /* Opened from the Online Store page: preselect the store category */
+  /* Opened from the Online Store page: preselect a store service */
   useEffect(() => {
     try {
       const fromStore =
@@ -320,7 +318,6 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           const storeCat =
             ALL_CATEGORIES.find((c) => c.id === "online-store") ??
             ONLINE_STORE_CATEGORY;
-          setActiveCatId(storeCat.id);
           setSelected((prev) =>
             prev.length ? prev : [keyOf(storeCat.id, storeCat.deliverables[0])],
           );
@@ -329,8 +326,14 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     } catch {}
   }, [initialService]);
 
-  const activeCat =
-    ALL_CATEGORIES.find((c) => c.id === activeCatId) ?? ALL_CATEGORIES[0];
+  /* Every service from every category, shown together in step 1 */
+  const allServices = useMemo(
+    () =>
+      ALL_CATEGORIES.flatMap((cat) =>
+        cat.deliverables.map((svc) => ({ key: keyOf(cat.id, svc), svc })),
+      ),
+    [],
+  );
 
   const selectedItems = useMemo(
     () =>
@@ -350,9 +353,6 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     [selected],
   );
 
-  const countFor = (catId: string) =>
-    selected.filter((k) => k.startsWith(`${catId}::`)).length;
-
   const toggle = (key: string) => {
     setSelected((prev) =>
       prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key],
@@ -360,19 +360,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     setErrors((e) => ({ ...e, services: "" }));
   };
 
-  const allInActiveSelected =
-    activeCat.deliverables.length > 0 &&
-    activeCat.deliverables.every((d) =>
-      selected.includes(keyOf(activeCat.id, d)),
-    );
+  const allSelected =
+    allServices.length > 0 &&
+    allServices.every((s) => selected.includes(s.key));
 
-  const toggleAllInActive = () => {
-    const keys = activeCat.deliverables.map((d) => keyOf(activeCat.id, d));
-    setSelected((prev) =>
-      allInActiveSelected
-        ? prev.filter((k) => !keys.includes(k))
-        : Array.from(new Set([...prev, ...keys])),
-    );
+  const toggleAll = () => {
+    setSelected(allSelected ? [] : allServices.map((s) => s.key));
     setErrors((e) => ({ ...e, services: "" }));
   };
 
@@ -508,7 +501,6 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     setErrorMsg(null);
     setReference(null);
     setSelected(initial.keys);
-    setActiveCatId(initial.cat.id);
     setBudgetRange("");
     setTimeframe("1 – 2 Months");
     setDetails("");
@@ -785,80 +777,37 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                             Which services do you need?
                           </h2>
                           <p className="mt-1.5 text-sm text-[#777777]">
-                            You can pick more than one, across categories.
+                            You can pick more than one.
                           </p>
 
-                          {/* Category picker: choose which category's services to show */}
-                          <div
-                            role="tablist"
-                            aria-label="Service categories"
-                            className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3"
-                          >
-                            {ALL_CATEGORIES.map((cat) => {
-                              const count = countFor(cat.id);
-                              const active = cat.id === activeCat.id;
-                              return (
-                                <button
-                                  type="button"
-                                  role="tab"
-                                  aria-selected={active}
-                                  key={cat.id}
-                                  onClick={() => setActiveCatId(cat.id)}
-                                  className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-left text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-black/10 ${
-                                    active
-                                      ? "border-[#111111] bg-[#111111] text-white shadow-[0_10px_24px_-12px_rgba(0,0,0,0.55)]"
-                                      : "border-[#E2E2E2] bg-white text-[#222222] hover:border-[#111111]"
-                                  }`}
-                                >
-                                  <span className="leading-snug">
-                                    {cat.title}
-                                  </span>
-                                  {count > 0 && (
-                                    <span
-                                      className={`flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-semibold ${
-                                        active
-                                          ? "bg-white text-[#111111]"
-                                          : "bg-[#111111] text-white"
-                                      }`}
-                                    >
-                                      {count}
-                                    </span>
-                                  )}
-                                </button>
-                              );
-                            })}
-                          </div>
-
-                          {/* Category blurb + select all */}
-                          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                            <p className="max-w-xl text-sm leading-relaxed text-[#666666]">
-                              {activeCat.description}
+                          <div className="mt-6 flex items-center justify-between gap-3">
+                            <p className="text-sm text-[#666666]">
+                              {allServices.length} services available
                             </p>
                             <button
                               type="button"
-                              onClick={toggleAllInActive}
+                              onClick={toggleAll}
                               className="shrink-0 cursor-pointer text-sm font-medium text-[#111111] underline decoration-[#BDBDBD] underline-offset-4 transition-colors hover:decoration-[#111111]"
                             >
-                              {allInActiveSelected ? "Clear all" : "Select all"}
+                              {allSelected ? "Clear all" : "Select all"}
                             </button>
                           </div>
 
-                          {/* Service checkboxes */}
+                          {/* All services in one grid */}
                           <div
                             role="group"
-                            aria-label={`${activeCat.title} services`}
-                            className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2"
+                            aria-label="Services"
+                            className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2"
                           >
-                            {activeCat.deliverables.map((svc) => {
-                              const k = keyOf(activeCat.id, svc);
-                              const checked = selected.includes(k);
+                            {allServices.map(({ key, svc }) => {
+                              const checked = selected.includes(key);
                               return (
                                 <button
                                   type="button"
                                   role="checkbox"
                                   aria-checked={checked}
-                                  key={k}
-                                  onClick={() => toggle(k)}
+                                  key={key}
+                                  onClick={() => toggle(key)}
                                   className={`group flex cursor-pointer items-start gap-3 rounded-xl border p-4 text-left text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-black/10 ${
                                     checked
                                       ? "border-[#111111] bg-[#111111] text-white shadow-[0_10px_24px_-12px_rgba(0,0,0,0.55)]"

@@ -11,7 +11,7 @@ interface FooterProps {
   onNavigatePage: (page: string) => void;
 }
 
-const CONTACT_EMAIL = "info.visitinglink@gmail.com";
+const CONTACT_EMAIL = "sales@visitinglink.com";
 const CONTACT_PHONE_DISPLAY = "+91 92365 53585";
 const CONTACT_PHONE_E164 = "919236553585";
 const WHATSAPP_URL = `https://wa.me/${CONTACT_PHONE_E164}`;
