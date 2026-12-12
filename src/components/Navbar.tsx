@@ -18,6 +18,7 @@ interface NavbarProps {
 
 const NAV_ITEMS = [
   { label: "Overview", href: "/", key: "home" },
+  { label: "CRM", href: "/crm", key: "crm" },
   { label: "Our Story", href: "/about", key: "about" },
   { label: "Solutions", href: "/solutions", key: "services" },
   { label: "Our Work", href: "/work", key: "work" },
@@ -38,12 +39,12 @@ const SOLUTION_ITEMS = [
     text: "Professional business website",
     icon: Globe,
   },
-  {
-    href: "/solutions/crm",
-    label: "CRM",
-    text: "Track leads and customers in one place",
-    icon: Users,
-  },
+  // {
+  //   href: "/solutions/crm",
+  //   label: "CRM",
+  //   text: "Track leads and customers in one place",
+  //   icon: Users,
+  // },
 ];
 
 const PAY_HREF = "https://rzp.io/rzp/3nrpooT";
