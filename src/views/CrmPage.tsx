@@ -789,6 +789,57 @@ export const CrmPage: React.FC<CrmPageProps> = ({ onNavigateContact }) => {
           </ul>
         </section>
 
+        {/* Onboarding */}
+        <section
+          id="support"
+          aria-labelledby="onboarding-title"
+          className="mt-16"
+        >
+          <div className="flex flex-wrap items-center gap-4">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/icon.png"
+              alt="Visitinglink"
+              className="h-12 w-12 object-contain"
+            />
+            <h2 id="onboarding-title" className={h2}>
+              From purchase to going live.
+            </h2>
+          </div>
+
+          <ol className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {ONBOARDING_STEPS.map(({ title, text, icon: Icon }, i) => (
+              <li key={title} className={`${card} flex flex-col gap-3 p-5`}>
+                <div className="flex items-center justify-between">
+                  <span className="grid h-10 w-10 place-items-center rounded-lg bg-[#eef3e6] text-[#174a30]">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <span className="text-sm font-semibold text-[#9aa59f]">
+                    {i + 1}
+                  </span>
+                </div>
+                <h3 className="text-base font-semibold leading-snug">
+                  {title}
+                </h3>
+                <p className={`text-sm leading-relaxed ${muted}`}>{text}</p>
+              </li>
+            ))}
+          </ol>
+
+          <div
+            className={`${card} mt-5 flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-sm`}
+          >
+            <span>Need assistance? Raise a support ticket.</span>
+            <button
+              type="button"
+              onClick={() => setHelpOpen(true)}
+              className={secondaryBtn}
+            >
+              Get help
+            </button>
+          </div>
+        </section>
+
         {/* Pricing */}
         <section id="pricing" className="mt-20 scroll-mt-24">
           <div className="text-center">
@@ -1282,57 +1333,6 @@ export const CrmPage: React.FC<CrmPageProps> = ({ onNavigateContact }) => {
             </aside>
           </section>
         )}
-
-        {/* Onboarding */}
-        <section
-          id="support"
-          aria-labelledby="onboarding-title"
-          className="mt-16"
-        >
-          <div className="flex flex-wrap items-center gap-4">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/icon.png"
-              alt="Visitinglink"
-              className="h-12 w-12 object-contain"
-            />
-            <h2 id="onboarding-title" className={h2}>
-              From purchase to going live.
-            </h2>
-          </div>
-
-          <ol className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {ONBOARDING_STEPS.map(({ title, text, icon: Icon }, i) => (
-              <li key={title} className={`${card} flex flex-col gap-3 p-5`}>
-                <div className="flex items-center justify-between">
-                  <span className="grid h-10 w-10 place-items-center rounded-lg bg-[#eef3e6] text-[#174a30]">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <span className="text-sm font-semibold text-[#9aa59f]">
-                    {i + 1}
-                  </span>
-                </div>
-                <h3 className="text-base font-semibold leading-snug">
-                  {title}
-                </h3>
-                <p className={`text-sm leading-relaxed ${muted}`}>{text}</p>
-              </li>
-            ))}
-          </ol>
-
-          <div
-            className={`${card} mt-5 flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-sm`}
-          >
-            <span>Need assistance? Raise a support ticket.</span>
-            <button
-              type="button"
-              onClick={() => setHelpOpen(true)}
-              className={secondaryBtn}
-            >
-              Get help
-            </button>
-          </div>
-        </section>
 
         {/* Ownership */}
         <section id="ownership" className="py-16 md:py-20">
