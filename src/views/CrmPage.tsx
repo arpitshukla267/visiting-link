@@ -172,40 +172,76 @@ const INDUSTRIES = [
   {
     title: "Retail & eCommerce",
     image:
-      "https://images.pexels.com/photos/26861411/pexels-photo-26861411.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "https://i.pinimg.com/736x/f7/77/9e/f7779e324ea2a4b957f6a8a9947d0cd0.jpg",
     alt: "Retail business",
   },
   {
     title: "Agencies & services",
     image:
-      "https://images.pexels.com/photos/7652176/pexels-photo-7652176.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "https://i.pinimg.com/1200x/2d/b9/1b/2db91b6c0a38576e28d9916b1e764769.jpg",
     alt: "Agency team",
   },
   {
     title: "Sales & trading",
     image:
-      "https://images.pexels.com/photos/15598847/pexels-photo-15598847.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "https://i.pinimg.com/1200x/b3/d7/d2/b3d7d2e07ebdfefa00fa3ae96bef9a18.jpg",
     alt: "Sales professional",
   },
   {
-    title: "Manufacturing & distribution",
+    title: "Manufacturing & distributors",
     image:
-      "https://images.pexels.com/photos/31112251/pexels-photo-31112251.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "https://i.pinimg.com/1200x/9c/ec/44/9cec44d41f4512d4e7a2ac77e0a40c7d.jpg",
     alt: "Manufacturing professional",
+  },
+  {
+    title: "Traders & Wholesalers",
+    image:
+      "https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg?auto=compress&cs=tinysrgb&w=1000",
+    alt: "Wholesale warehouse and inventory",
+  },
+  {
+    title: "Makeup Artists",
+    image:
+      "https://i.pinimg.com/736x/10/10/39/101039d0c3d291f4a1de1c3c05583883.jpg",
+    alt: "Professional makeup artist applying makeup",
+  },
+  {
+    title: "Real Estate",
+    image:
+      "https://i.pinimg.com/736x/9d/5e/c8/9d5ec80d53b02af14c7a3d1a3a8e83a9.jpg",
+    alt: "Real estate professional discussing property",
+  },
+  {
+    title: "Education",
+    image:
+      "https://images.pexels.com/photos/5212325/pexels-photo-5212325.jpeg?auto=compress&cs=tinysrgb&w=1000",
+    alt: "Teacher conducting a classroom lesson",
+  },
+  {
+    title: "Hospitals & Clinics",
+    image:
+      "https://i.pinimg.com/736x/f2/5f/7d/f25f7d8551c7dbac82809ea8ccd0dc95.jpg",
+    alt: "Healthcare professional in a clinic",
+  },
+  {
+    title: "Gyms & Fitness Centers",
+    image:
+      "https://i.pinimg.com/1200x/46/f8/e6/46f8e6392825fa8fda1e76fac53053e0.jpg",
+    alt: "Fitness trainer in a modern gym",
   },
 ];
 
+// Only the top feature strip still uses the CSS marquee.
+// The Industries carousel is driven by JS so it can be swiped and dragged.
 const CRM_MARQUEE_CSS = `
 @keyframes crm-marquee {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-50%, 0, 0); }
 }
 .crm-marquee-track { animation: crm-marquee 24s linear infinite; will-change: transform; }
-.crm-marquee-track-slow { animation: crm-marquee 32s linear infinite; will-change: transform; }
-.crm-marquee:hover .crm-marquee-track,
-.crm-marquee:hover .crm-marquee-track-slow { animation-play-state: paused; }
+.crm-marquee:hover .crm-marquee-track { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
-  .crm-marquee-track, .crm-marquee-track-slow { animation: none; }
+  .crm-marquee-track { animation: none; }
 }
 `;
 
@@ -313,6 +349,96 @@ export const CrmPage: React.FC<CrmPageProps> = ({ onNavigateContact }) => {
   const configRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const heroVideoRef = useRef<HTMLVideoElement>(null);
+
+  // Industries carousel (swipe / drag + auto-scroll)
+  const industriesRef = useRef<HTMLDivElement>(null);
+  const industriesPaused = useRef(false);
+  const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const drag = useRef({ active: false, startX: 0, startScroll: 0 });
+
+  const pauseIndustries = () => {
+    industriesPaused.current = true;
+    if (resumeTimer.current) clearTimeout(resumeTimer.current);
+  };
+
+  const resumeIndustries = (delay = 1500) => {
+    if (resumeTimer.current) clearTimeout(resumeTimer.current);
+    resumeTimer.current = setTimeout(() => {
+      industriesPaused.current = false;
+    }, delay);
+  };
+
+  useEffect(() => {
+    const el = industriesRef.current;
+    if (!el) return;
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const SPEED = 40; // px per second
+    let raf = 0;
+    let last = performance.now();
+    let pos = el.scrollLeft;
+
+    // Content is rendered twice, so wrapping at half the width is seamless
+    const wrap = () => {
+      const half = el.scrollWidth / 2;
+      if (half <= 0) return;
+      if (el.scrollLeft >= half) el.scrollLeft -= half;
+      else if (el.scrollLeft <= 0) el.scrollLeft += half;
+    };
+
+    const tick = (now: number) => {
+      const dt = now - last;
+      last = now;
+      if (industriesPaused.current || reduceMotion) {
+        pos = el.scrollLeft; // stay in sync with user scrolling
+      } else {
+        pos += (SPEED * dt) / 1000; // keep float position (scrollLeft rounds)
+        el.scrollLeft = pos;
+        wrap();
+        pos = el.scrollLeft;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+
+    el.addEventListener("scroll", wrap, { passive: true });
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      el.removeEventListener("scroll", wrap);
+      if (resumeTimer.current) clearTimeout(resumeTimer.current);
+    };
+  }, []);
+
+  // Mouse drag (touch uses native swipe scrolling)
+  const onIndustriesPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    pauseIndustries();
+    if (e.pointerType !== "mouse") return;
+    const el = industriesRef.current;
+    if (!el) return;
+    drag.current = {
+      active: true,
+      startX: e.clientX,
+      startScroll: el.scrollLeft,
+    };
+    el.setPointerCapture(e.pointerId);
+  };
+
+  const onIndustriesPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = industriesRef.current;
+    if (!drag.current.active || !el) return;
+    el.scrollLeft =
+      drag.current.startScroll - (e.clientX - drag.current.startX);
+  };
+
+  const onIndustriesPointerEnd = (e: React.PointerEvent<HTMLDivElement>) => {
+    drag.current.active = false;
+    if (e.pointerType === "mouse") {
+      industriesRef.current?.releasePointerCapture?.(e.pointerId);
+    }
+    resumeIndustries(e.pointerType === "mouse" ? 300 : 1500);
+  };
 
   useEffect(() => {
     const el = heroVideoRef.current;
@@ -545,7 +671,7 @@ export const CrmPage: React.FC<CrmPageProps> = ({ onNavigateContact }) => {
           </div>
         </section>
 
-        {/* Industries */}
+        {/* Industries (swipe / drag + auto-scroll) */}
         <section className="pt-20">
           <div className="max-w-2xl">
             <h2 className={h2}>Works for every Indian business.</h2>
@@ -554,36 +680,52 @@ export const CrmPage: React.FC<CrmPageProps> = ({ onNavigateContact }) => {
               process.
             </p>
           </div>
-          <div className="crm-marquee relative mt-10 overflow-hidden py-1">
+
+          <div
+            className="relative mt-10 overflow-hidden py-1"
+            onMouseEnter={pauseIndustries}
+            onMouseLeave={() => resumeIndustries(300)}
+          >
             <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#f7f8f4] to-transparent sm:w-16" />
             <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#f7f8f4] to-transparent sm:w-16" />
-            <div className="crm-marquee-track-slow flex w-max items-stretch">
-              {[0, 1].map((dup) => (
-                <div
-                  key={dup}
-                  aria-hidden={dup === 1 || undefined}
-                  className="flex shrink-0 items-stretch gap-5 pr-5"
-                >
-                  {INDUSTRIES.map((ind) => (
-                    <article
-                      key={`${dup}-${ind.title}`}
-                      className="relative h-[300px] w-[240px] shrink-0 overflow-hidden rounded-3xl sm:w-[280px] md:w-[320px]"
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={ind.image}
-                        alt={dup === 0 ? ind.alt : ""}
-                        draggable={false}
-                        className="absolute inset-0 h-full w-full object-cover"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0f2a1d]/85 via-[#0f2a1d]/10 to-transparent" />
-                      <h3 className="absolute inset-x-0 bottom-0 p-5 text-base font-semibold text-white">
-                        {ind.title}
-                      </h3>
-                    </article>
-                  ))}
-                </div>
-              ))}
+
+            <div
+              ref={industriesRef}
+              onPointerDown={onIndustriesPointerDown}
+              onPointerMove={onIndustriesPointerMove}
+              onPointerUp={onIndustriesPointerEnd}
+              onPointerCancel={onIndustriesPointerEnd}
+              onTouchEnd={() => resumeIndustries()}
+              className="flex cursor-grab select-none overflow-x-auto overscroll-x-contain active:cursor-grabbing [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              <div className="flex w-max items-stretch">
+                {[0, 1].map((dup) => (
+                  <div
+                    key={dup}
+                    aria-hidden={dup === 1 || undefined}
+                    className="flex shrink-0 items-stretch gap-5 pr-5"
+                  >
+                    {INDUSTRIES.map((ind) => (
+                      <article
+                        key={`${dup}-${ind.title}`}
+                        className="relative h-[300px] w-[240px] shrink-0 overflow-hidden rounded-3xl sm:w-[280px] md:w-[320px]"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={ind.image}
+                          alt={dup === 0 ? ind.alt : ""}
+                          draggable={false}
+                          className="absolute inset-0 h-full w-full object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0f2a1d]/85 via-[#0f2a1d]/10 to-transparent" />
+                        <h3 className="absolute inset-x-0 bottom-0 p-5 text-base font-semibold text-white">
+                          {ind.title}
+                        </h3>
+                      </article>
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
